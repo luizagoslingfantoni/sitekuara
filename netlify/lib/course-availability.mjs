@@ -9,6 +9,7 @@ export function hideLataoReferences(html) {
     .replace(/<url>\s*<loc>https:\/\/kuaraceramicas\.com\.br\/mentorias\/forno-de-latao\/<\/loc>[\s\S]*?<\/url>/gi, '');
 }
 export async function courseAvailability(request, context, now = Date.now()) {
+  if (!['GET', 'HEAD'].includes(request.method)) return context.next();
   if (!lataoHidden(now)) return context.next();
   const url = new URL(request.url);
   if (coursePath.test(decodeURIComponent(url.pathname))) {
