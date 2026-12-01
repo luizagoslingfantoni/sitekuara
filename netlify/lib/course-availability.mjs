@@ -4,6 +4,7 @@ const coursePath = /^\/mentorias\/forno-de-latao(?:\/|$)/i;
 export function lataoHidden(now = Date.now()) { return now < LATAO_RELEASE_AT; }
 export function hideLataoReferences(html) {
   return html
+    .replace(/<a\b[^>]*\bclass=["'][^"']*\bnav-dropdown__course\b[^"']*["'][^>]*>/gi, tag => tag.replace(/href=["']\/mentorias\/forno-de-latao\/["']/i, 'href="/blackfriday"'))
     .replace(/<article\b[^>]*\bid=["']forno-latao-(?:online|presencial)["'][^>]*>[\s\S]*?<\/article>/gi, '')
     .replace(/<a\b[^>]*\bhref=["'](?:https?:\/\/(?:www\.)?kuaraceramicas\.com\.br)?\/mentorias\/forno-de-latao(?:[\/#?][^"']*)?["'][^>]*>[\s\S]*?<\/a>/gi, '')
     .replace(/<url>\s*<loc>https:\/\/kuaraceramicas\.com\.br\/mentorias\/forno-de-latao\/<\/loc>[\s\S]*?<\/url>/gi, '');

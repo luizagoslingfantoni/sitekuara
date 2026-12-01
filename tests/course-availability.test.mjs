@@ -26,6 +26,11 @@ test('real home, course index and sitemap lose only the hidden course entries', 
   assert.ok(!result.includes('id="forno-latao-presencial"'));
  }
 });
+test('navigation keeps Forno de Latão pointing to Black Friday during the pause', async () => {
+ const html = await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(hideLataoReferences(html), /href="\/blackfriday"><span class="nav-dropdown__course-name">Forno de Latão/);
+});
+
 test('HTML transformation cannot be cached past release', async () => {
  const request = new Request('https://kuaraceramicas.com.br/');
  const context = { next: () => new Response('<a href="/mentorias/forno-de-latao/">Curso</a>',{headers:{'Content-Type':'text/html','ETag':'old','Cache-Control':'public,max-age=3600'}}) };

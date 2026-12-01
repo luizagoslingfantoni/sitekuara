@@ -14,3 +14,18 @@
 @media(max-width:1050px){.reference-copy .hero-free-lesson{grid-column:1/-1;justify-self:start}}
 @media(max-width:600px){#autonomia .free-lesson h2{font-size:25px}.free-lesson>p{font-size:15px}.free-lesson__player{border-radius:10px}}
 @media(prefers-reduced-motion:reduce){.reference-copy .hero-free-lesson{transition:none}}
+
+/* Independent cards, with the photograph visible between them. */
+#autonomia .problem-panel{background:transparent;padding:0;border-radius:0;gap:24px;align-items:stretch;grid-template-columns:1fr 1fr}
+#autonomia .problem-story,#autonomia .free-lesson{padding:clamp(26px,3vw,46px);border-radius:18px;min-width:0}
+#autonomia .problem-story{background:#233754;color:#f7f8f7}
+#autonomia .problem-story h2,#autonomia .problem-story p,#autonomia .problem-story strong{color:#f7f8f7}
+#autonomia .problem-story .problem-insight{border-color:#e7ba73}
+#autonomia .problem-story .button{background:#f7f8f7;color:#233754;border:1px solid transparent;text-decoration:none}
+#autonomia .problem-story .button:hover{background:#e7ba73;color:#233754;text-decoration:none}
+#autonomia .problem-story .button:focus-visible{outline:2px solid #e7ba73;outline-offset:5px}
+#autonomia .free-lesson{background:#fff;color:#233754;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start}
+#autonomia .free-lesson h2{color:#a24d2f}
+#autonomia .free-lesson>p{color:#233754}
+#autonomia .free-lesson__external{align-self:flex-start}
+@media(max-width:900px){#autonomia .problem-panel{grid-template-columns:1fr;gap:20px}#autonomia .problem-story,#autonomia .free-lesson{border-radius:16px;padding:28px 24px}}
