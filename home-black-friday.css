@@ -1,0 +1,11 @@
+body[data-polish="home"]{--home-promo-height:76px}
+body[data-polish="home"] #topo.hero,body[data-polish="home"] #topo .hero__content{min-height:calc(100svh - var(--home-promo-height))}
+.home-black-friday{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:24px;box-sizing:border-box;min-height:var(--home-promo-height);padding:18px var(--side);background:#233754;color:#f7f8f7;text-align:center;font-size:clamp(14px,1.25vw,18px);line-height:1.5;text-decoration:none!important;transition:background .2s,color .2s}
+.home-black-friday__dot{padding-inline:8px}
+.home-black-friday strong{font-weight:600;color:#e7ba73}
+.home-black-friday svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .2s}
+.home-black-friday:hover{background:#192c47;color:#fff}
+.home-black-friday:hover svg{transform:translateX(4px)}
+.home-black-friday:focus-visible{outline:3px solid #e7ba73;outline-offset:-5px}
+@media(max-width:640px){body[data-polish="home"]{--home-promo-height:112px}.home-black-friday{gap:12px;padding:16px 22px;font-size:14px}.home-black-friday__dot{padding-inline:3px}body[data-polish="home"] #topo .hero__content{padding-block:6rem 4rem}body[data-polish="home"] #topo h1{font-size:clamp(30px,8.5vw,48px)}}
+@media(prefers-reduced-motion:reduce){.home-black-friday,.home-black-friday svg{transition:none}}
